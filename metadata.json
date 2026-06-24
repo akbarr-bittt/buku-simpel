@@ -1,0 +1,6 @@
+{
+  "name": "Buku Keuangan Sederhana",
+  "description": "Buku tulis digital sederhana untuk mencatat rincian transaksi harian per media dan menghitung keuntungan otomatis.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
