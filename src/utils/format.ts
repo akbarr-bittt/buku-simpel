@@ -16,6 +16,31 @@ export function formatRupiah(value: number): string {
 }
 
 /**
+ * Formats a number compactly into Rupiah (e.g., Rp 10 jt, Rp 500 rb)
+ */
+export function formatRupiahCompact(value: number): string {
+  if (value === undefined || value === null || isNaN(value)) return 'Rp 0';
+  if (value === 0) return 'Rp 0';
+
+  const absValue = Math.abs(value);
+  const sign = value < 0 ? '-' : '';
+
+  if (absValue >= 1_000_000_000) {
+    const val = absValue / 1_000_000_000;
+    return `${sign}Rp ${Number(val.toFixed(1).replace(/\.0$/, ''))} M`;
+  }
+  if (absValue >= 1_000_000) {
+    const val = absValue / 1_000_000;
+    return `${sign}Rp ${Number(val.toFixed(1).replace(/\.0$/, ''))} jt`;
+  }
+  if (absValue >= 1_000) {
+    const val = absValue / 1_000;
+    return `${sign}Rp ${Number(val.toFixed(1).replace(/\.0$/, ''))} rb`;
+  }
+  return `${sign}Rp ${absValue}`;
+}
+
+/**
  * Formats a raw number string with thousands separators as the user types
  */
 export function formatNumberWithDots(valStr: string): string {
